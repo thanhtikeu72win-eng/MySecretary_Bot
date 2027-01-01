@@ -199,6 +199,7 @@ AI_TOOLS = {
 async def guard(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """ALLOWED_USER_ID မဟုတ်သူအားလုံးကို ပိတ်သည်"""
     user = update.effective_user
+    logger.info(f"📩 Update received from user id: {user.id if user else 'unknown'}")
     if not user or str(user.id) != ALLOWED_USER_ID:
         logger.warning(f"Blocked user id: {user.id if user else 'unknown'}")
         raise ApplicationHandlerStop
@@ -268,6 +269,7 @@ User Text: {json.dumps(text, ensure_ascii=False)}"""
 # Handlers
 # ---------------------------------------------------------
 async def post_init(app):
+    logger.info(f"🤖 Running as @{app.bot.username}")
     await app.bot.set_my_commands([
         BotCommand("start", "🏠 Main Menu"),
         BotCommand("weather", "🌦️ Check Weather"),
