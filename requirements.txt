@@ -1,13 +1,10 @@
 python-telegram-bot
-pyTelegramBotAPI
 python-dotenv
 langchain
 langchain-community
 langchain-google-genai
 langchain-text-splitters
 langchain-pinecone
-pinecone-client
-google-generativeai
 google-auth
 google-auth-oauthlib
 google-auth-httplib2
@@ -18,3 +15,4 @@ beautifulsoup4
 flask
 docx2txt
 tiktoken
+pinecone
